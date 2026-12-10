@@ -5,6 +5,7 @@ Claude, ChatGPT (Codex), Gemini and Kimi sessions side by side, across several a
 
 <p align="center">
   <a href="#install-macos"><b>Install</b></a> ·
+  <a href="#install-windows-beta">Windows</a> ·
   <a href="#what-you-get">What you get</a> ·
   <a href="https://github.com/ozgunakin/homebrew-ai-office#setup-guide-for-people-and-ai-assistants">Setup guide for AI assistants</a> ·
   <a href="https://github.com/ozgunakin/ai-office-releases/releases">Releases</a>
@@ -77,7 +78,15 @@ See what your assistants keep in their own notes (`CLAUDE.md`, `AGENTS.md`, Clau
 
 ## Install (macOS)
 
-Requires a Mac (Apple Silicon or Intel) and [Homebrew](https://brew.sh).
+Requires a Mac (Apple Silicon or Intel). Open **Terminal**, paste this line and press Enter:
+
+```bash
+curl -fsSL https://github.com/ozgunakin/ai-office-releases/releases/latest/download/install.sh | sh
+```
+
+No Homebrew, no password and no developer tools are needed. The installer brings its own Node.js (the Node.js you use yourself is not touched), checks every download, puts the `ai-office` command in `~/.local/bin` and opens AI Office in your browser.
+
+With [Homebrew](https://brew.sh) instead (use one of the two, not both):
 
 ```bash
 brew install ozgunakin/ai-office/ai-office
@@ -96,7 +105,19 @@ Accounts AI Office finds signed in on your Mac (Claude Code, Codex) are added on
 
 **Setting up with an AI assistant?** The [step-by-step setup guide](https://github.com/ozgunakin/homebrew-ai-office#setup-guide-for-people-and-ai-assistants) has a command, a check and a fix for every step, so Claude Code or Codex can follow it.
 
-Windows support is planned.
+## Install (Windows, beta)
+
+Requires Windows 10 or 11. Open **PowerShell** (Start → type *PowerShell*), paste this line and press Enter:
+
+```powershell
+irm https://github.com/ozgunakin/ai-office-releases/releases/latest/download/install.ps1 | iex
+```
+
+No admin rights are needed. The installer brings its own Node.js (the Node.js you use yourself is not touched), checks every download, starts AI Office when you sign in to Windows and opens it in your browser. Open it again any time with `ai-office open` in a new terminal.
+
+- Claude Code on Windows also needs [Git for Windows](https://git-scm.com/download/win).
+- For your phone, install [Tailscale](https://tailscale.com/download) on the PC and the phone.
+- Not on Windows yet: finding sessions that run in other terminals or VS Code, the list of dev servers, PDF text for models other than Claude, and the system folder window (the folder list in AI Office works).
 
 ## Update
 
@@ -104,7 +125,7 @@ Windows support is planned.
 ai-office update
 ```
 
-It backs up the database, installs the new version and restarts AI Office. Sessions that were running can be continued afterwards.
+It backs up the database, installs the new version and restarts AI Office. Sessions that were running can be continued afterwards. If you installed with the one-line command (Mac or Windows), it runs the latest installer, which does the same.
 
 ## Commands
 
@@ -116,7 +137,7 @@ ai-office start | stop | restart | status | open | token | logs | update | docto
 
 ## Your data
 
-Everything stays on your Mac: sessions, settings and the sign-in key in `~/.ai-office`, API keys in the macOS Keychain. Your conversations go only to the model providers you sign in to.
+Everything stays on your computer: sessions, settings and the sign-in key in `~/.ai-office` (on Windows `%USERPROFILE%\.ai-office`), API keys in the macOS Keychain (on Windows encrypted for your Windows user). Your conversations go only to the model providers you sign in to.
 
 **Usage statistics.** To improve AI Office, it sends simple anonymous usage numbers about once an hour: app and macOS version, which pages and features are used and how often (add-on pages by their id), which kinds of AI accounts are connected, model names of new sessions and error codes. Your messages, replies, files, folder and project names, email addresses and keys are never sent. Turn it off in **Settings → Privacy & security** or with `ai-office telemetry off` (`DO_NOT_TRACK=1` also works). `ai-office telemetry show` shows exactly what was sent.
 
@@ -124,10 +145,9 @@ Everything stays on your Mac: sessions, settings and the sign-in key in `~/.ai-o
 
 ```bash
 ai-office uninstall
-brew uninstall ai-office
 ```
 
-Run `ai-office uninstall` first: it also removes shared memory from Claude Code and Codex.
+It also removes shared memory from Claude Code and Codex. If you installed with the one-line command (Mac or Windows), it removes the app too. With Homebrew, run `brew uninstall ai-office` after it.
 
 Your data stays in `~/.ai-office`; delete that folder to remove it too.
 
