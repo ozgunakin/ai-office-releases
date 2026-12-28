@@ -228,6 +228,6 @@ Open an [issue](https://github.com/ozgunakin/ai-office-releases/issues). Please 
 
 ## License
 
-AI Office is free to install and use. All rights reserved; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Versions up to 0.7.5 were released under the Apache License 2.0.
+AI Office is free to install and use. All rights reserved; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 <sub>Screenshots show sample data.</sub>
