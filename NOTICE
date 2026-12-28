@@ -1,0 +1,14 @@
+AI Office
+Copyright 2026 Özgün Akın. All rights reserved (see LICENSE).
+
+Please don't use the "AI Office" name or logo for your own product or in a way
+that suggests it is the official AI Office.
+
+The secret patterns in server/memory-mcp.js are adapted from agentmemory
+(src/functions/privacy.ts), licensed under the Apache License, Version 2.0
+(see LICENSES/Apache-2.0.txt).
+
+AI Office uses third-party packages that are installed from npm when it is
+set up; they are not part of this software and keep their own licenses.
+Among them, @anthropic-ai/claude-agent-sdk is used under Anthropic's own
+terms (see its README).
