@@ -54,5 +54,4 @@ Nothing changes in the app itself.
 
 ## 0.6.0 (2026-12-15)
 
-- AI Office was released as open source under the Apache License 2.0 (versions 0.6.0 to 0.7.5).
 - A new README with current screenshots, and security notes that list exactly what AI Office reads, writes and sends.
