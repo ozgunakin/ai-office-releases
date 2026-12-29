@@ -65,8 +65,16 @@ See what your assistants keep in their own notes (`CLAUDE.md`, `AGENTS.md`, Clau
 
 <img src="docs/images/memory-graph.jpg" alt="Memory Graph: work areas with their systems, decisions and open items" width="900">
 
-### Team memory
-People on the same project can share short records: decisions, fixes, facts, open work. Agents suggest them; nothing is shared until you approve it. Everyone's sessions find them when they search, and the main decisions reach every session in the project. It needs a team server that your company runs.
+### Shared projects
+
+Press **Share** on a project and send one link. Everyone in it sees:
+
+- **Activity:** who worked on what and when. Each person chooses whether their sessions show up, and can hide any of them.
+- **Summaries:** share a short summary of a session; a teammate can press **Continue from this**.
+- **Decisions:** short records (decisions, fixes, facts, open work). Agents suggest them, you approve them. Everyone's sessions find them when they search, and the main decisions reach every session in the project.
+- **Repositories:** the addresses, so a new person can download what is missing with their own git access.
+
+Conversations and code stay on each computer. It needs a team server that your company runs.
 
 ### And more
 
@@ -177,11 +185,14 @@ AI Office reads your assistants' files and only writes them when you do somethin
 - **New version / Copy** can add the old model's notes to the handover message; no file is changed. Moving a session to another Claude account copies its transcript into that account's folder. A new Claude account links your shared Claude settings (`settings.json`, `CLAUDE.md`, skills, agents, commands) from `~/.claude`.
 - Otherwise the tools' history files are only read, including sessions you continue in Terminal, VS Code or the desktop apps.
 
-**Team memory** (only after you join a team in Settings → Team)
+**Shared projects** (only after you join a team in Settings → Team)
 
-- Sent to your team's server: records you press Share on, your name, this computer's name, and the shared project's name and git address (without sign-in details). Conversations, notes, files, code, accounts and unshared suggestions are not sent. Known key and password patterns are masked first, but read a record before you share it.
-- Records your team shares are copied to this computer. Main decisions are added to sessions in the linked project; the chat shows a line each time. Your AI provider then sees them, like the rest of the conversation.
-- The team server keeps records in plain text for whoever runs it. This computer's key for it is in `~/.ai-office/team.json`, readable only by you. Leaving, or being removed, deletes the copy here.
+- Sent to your team's server: records and session summaries you press Share on, your name, this computer's name, and the shared project's name and the git addresses you tick (without sign-in details). Conversations, notes, files, code, accounts and unshared suggestions are not sent. Known key and password patterns are masked first, but read a record before you share it.
+- **Show my work in Activity** is asked for each project, with the box ticked. While it is on, sessions in that project also send their name, start and end time, tool, branch and the number of changed files, from that moment on. Hiding a session removes its line and summary for everyone.
+- **Write a summary** and **Find things to share** send that conversation to the model account you use, with secrets masked, only when you press the button.
+- **Clone** runs `git clone` with your own git access into your home folder, never over something that is already there. The team server never sees your code.
+- What your team shares is copied to this computer. Main decisions are added to sessions in the linked project; the chat shows a line each time. Your AI provider then sees them, like the rest of the conversation.
+- The team server keeps all of this in plain text for whoever runs it. This computer's key for it is in `~/.ai-office/team.json`, readable only by you. Leaving, or being removed, deletes the copy here.
 
 **Shared memory and the model**
 
