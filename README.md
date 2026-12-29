@@ -13,7 +13,7 @@ Claude, ChatGPT (Codex), Gemini and Kimi sessions side by side, across several a
 
 <p align="center"><img src="docs/images/demo.gif" alt="A short tour of AI Office: Home, projects, a project page, every session, sessions sorted by project, Memory Graph and an add-on" width="900"></p>
 
-<p align="center"><a href="https://youtu.be/nakh961Ysn4"><b>▶ Watch the 45-second video</b></a></p>
+<p align="center"><a href="https://youtu.be/oF_aoDWwFN8"><b>▶ Watch the 45-second video</b></a></p>
 
 ## Why AI Office
 
@@ -64,6 +64,9 @@ Your to-dos, the **Later** list your agents keep for you in each project, and sc
 See what your assistants keep in their own notes (`CLAUDE.md`, `AGENTS.md`, Claude Code's memory). **Shared memory** lets Claude Code and Codex search your earlier work from any folder. **Memory Graph** maps your work into areas, systems, decisions and open items, each with its source. AI Office keeps no memory of its own and adds nothing to sessions.
 
 <img src="docs/images/memory-graph.jpg" alt="Memory Graph: work areas with their systems, decisions and open items" width="900">
+
+### Team memory
+People on the same project can share short records: decisions, fixes, facts, open work. Agents suggest them; nothing is shared until you approve it. Everyone's sessions find them when they search, and the main decisions reach every session in the project. It needs a team server that your company runs.
 
 ### And more
 
@@ -173,6 +176,12 @@ AI Office reads your assistants' files and only writes them when you do somethin
 - **Create shared rules** (into `~/.claude/CLAUDE.md` / `~/.codex/AGENTS.md`) and **Merge project memory** (into the project's main folder) run in a session you watch; the sources are only read and nothing is committed.
 - **New version / Copy** can add the old model's notes to the handover message; no file is changed. Moving a session to another Claude account copies its transcript into that account's folder. A new Claude account links your shared Claude settings (`settings.json`, `CLAUDE.md`, skills, agents, commands) from `~/.claude`.
 - Otherwise the tools' history files are only read, including sessions you continue in Terminal, VS Code or the desktop apps.
+
+**Team memory** (only after you join a team in Settings → Team)
+
+- Sent to your team's server: records you press Share on, your name, this computer's name, and the shared project's name and git address (without sign-in details). Conversations, notes, files, code, accounts and unshared suggestions are not sent. Known key and password patterns are masked first, but read a record before you share it.
+- Records your team shares are copied to this computer. Main decisions are added to sessions in the linked project; the chat shows a line each time. Your AI provider then sees them, like the rest of the conversation.
+- The team server keeps records in plain text for whoever runs it. This computer's key for it is in `~/.ai-office/team.json`, readable only by you. Leaving, or being removed, deletes the copy here.
 
 **Shared memory and the model**
 
